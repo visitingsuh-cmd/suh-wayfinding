@@ -1,0 +1,1323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sligo University Hospital — Wayfinding Proposal</title>
+<meta name="description" content="A hospital-wide wayfinding system for Sligo University Hospital. Integrated physical signage and digital companion, designed in-house, ready for pilot.">
+<meta name="robots" content="noindex,nofollow">
+<style>
+:root {
+  --hse-green: #006152;
+  --hse-green-dark: #004a3f;
+  --hse-green-light: #e6efed;
+  --ink: #1a2a26;
+  --ink-soft: #4a5854;
+  --ink-mute: #7a8783;
+  --rule: #d9dedc;
+  --rule-soft: #ebeeed;
+  --bg: #ffffff;
+  --bg-soft: #f7f8f7;
+  --bg-tint: #f0f4f3;
+
+  --level-2: #94a3b1;
+  --level-3: #003d96;
+  --level-4: #fcd91c;
+  --level-5: #7a3aa6;
+  --level-6: #ee5fa6;
+  --level-7: #f08a1c;
+  --level-8: #c4d640;
+
+  --max: 920px;
+  --max-wide: 1200px;
+
+  --pad-section: clamp(56px, 9vw, 112px);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a { color: var(--hse-green); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; transition: color 0.15s ease; }
+a:hover { color: var(--hse-green-dark); text-decoration-thickness: 2px; }
+
+p { margin: 0 0 1.1em; }
+p:last-child { margin-bottom: 0; }
+
+h1, h2, h3, h4 {
+  color: var(--hse-green);
+  font-weight: 700;
+  line-height: 1.15;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+strong { font-weight: 700; color: var(--ink); }
+em { font-style: italic; }
+
+/* === LAYOUT === */
+.wrap {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+.wrap-wide {
+  max-width: var(--max-wide);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+section {
+  padding: var(--pad-section) 0;
+  position: relative;
+}
+
+section.tint {
+  background: var(--bg-soft);
+  border-top: 1px solid var(--rule-soft);
+  border-bottom: 1px solid var(--rule-soft);
+}
+
+.eyebrow {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--hse-green);
+  margin-bottom: 24px;
+  display: inline-block;
+}
+
+h2.section-title {
+  font-size: clamp(28px, 4.2vw, 44px);
+  margin-bottom: 28px;
+  max-width: 18ch;
+}
+
+h3 {
+  font-size: clamp(20px, 2.3vw, 24px);
+  margin: 48px 0 14px;
+  color: var(--hse-green);
+}
+
+h3:first-child { margin-top: 0; }
+
+h4 {
+  font-size: 17px;
+  color: var(--ink);
+  margin: 28px 0 8px;
+  font-weight: 700;
+}
+
+.lede {
+  font-size: clamp(18px, 2vw, 21px);
+  line-height: 1.55;
+  color: var(--ink);
+  max-width: 36em;
+  margin-bottom: 28px;
+}
+
+/* === HERO === */
+.hero {
+  padding: clamp(80px, 14vw, 160px) 0 var(--pad-section);
+  position: relative;
+}
+
+.hero-brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 56px;
+  font-size: 13px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  font-weight: 700;
+}
+
+.hero-brand-logo {
+  width: 44px;
+  height: 28px;
+  flex-shrink: 0;
+}
+
+.hero h1 {
+  font-size: clamp(36px, 6vw, 64px);
+  line-height: 1.05;
+  max-width: 18ch;
+  margin-bottom: 32px;
+  letter-spacing: -0.02em;
+}
+
+.hero-sub {
+  font-size: clamp(18px, 2.1vw, 22px);
+  line-height: 1.55;
+  color: var(--ink-soft);
+  max-width: 36em;
+  margin-bottom: 56px;
+}
+
+.hero-sub strong { color: var(--ink); font-weight: 700; }
+
+.palette-bar {
+  display: flex;
+  gap: 0;
+  height: 8px;
+  margin: 64px 0 48px;
+  max-width: 480px;
+  border-radius: 2px;
+  overflow: hidden;
+}
+.palette-bar > div { flex: 1; }
+.palette-bar > div:nth-child(1) { background: var(--level-2); }
+.palette-bar > div:nth-child(2) { background: var(--level-3); }
+.palette-bar > div:nth-child(3) { background: var(--level-4); }
+.palette-bar > div:nth-child(4) { background: var(--level-5); }
+.palette-bar > div:nth-child(5) { background: var(--level-6); }
+.palette-bar > div:nth-child(6) { background: var(--level-7); }
+.palette-bar > div:nth-child(7) { background: var(--level-8); }
+
+.contents {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 0;
+  border-top: 1px solid var(--rule);
+  margin-top: 32px;
+}
+.contents a {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--rule);
+  text-decoration: none;
+  color: var(--ink);
+  font-size: 15px;
+  transition: color 0.15s ease;
+}
+.contents a:hover { color: var(--hse-green); }
+.contents .num {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--hse-green);
+  letter-spacing: 0.1em;
+  flex-shrink: 0;
+}
+
+/* === CALLOUT === */
+.callout {
+  background: var(--hse-green-light);
+  border-left: 4px solid var(--hse-green);
+  padding: 28px 32px;
+  margin: 40px 0;
+  border-radius: 0 4px 4px 0;
+}
+.callout p:last-child { margin-bottom: 0; }
+.callout-label {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--hse-green);
+  margin-bottom: 10px;
+  display: block;
+}
+
+.callout-figure {
+  font-size: clamp(32px, 5vw, 48px);
+  font-weight: 700;
+  color: var(--hse-green);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  margin: 8px 0;
+}
+.callout-figure-label {
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+/* === LISTS === */
+ul.clean {
+  list-style: none;
+  padding: 0;
+  margin: 16px 0 24px;
+}
+ul.clean li {
+  padding: 10px 0 10px 22px;
+  border-bottom: 1px solid var(--rule-soft);
+  position: relative;
+  line-height: 1.55;
+}
+ul.clean li:before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 18px;
+  width: 8px;
+  height: 8px;
+  background: var(--hse-green);
+  border-radius: 50%;
+}
+ul.clean li:last-child { border-bottom: none; }
+
+ul.principles {
+  list-style: none;
+  padding: 0;
+  margin: 32px 0;
+  display: grid;
+  gap: 28px;
+}
+ul.principles li {
+  padding-left: 0;
+}
+ul.principles h4 {
+  font-size: 18px;
+  color: var(--hse-green);
+  margin: 0 0 8px;
+}
+
+/* === IMAGES === */
+.signage-grid {
+  display: grid;
+  gap: 24px;
+  margin: 40px 0;
+}
+.signage-grid.two { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+.signage-grid.three { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+
+.signage-card {
+  background: var(--bg-soft);
+  border: 1px solid var(--rule-soft);
+  border-radius: 6px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.signage-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: white;
+}
+.signage-card-body {
+  padding: 18px 20px;
+  border-top: 1px solid var(--rule-soft);
+}
+.signage-card-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+.signage-card-note {
+  font-size: 13px;
+  color: var(--ink-soft);
+  line-height: 1.5;
+}
+
+.signage-hero {
+  margin: 40px -24px;
+  background: var(--bg-soft);
+  border-radius: 0;
+  overflow: hidden;
+}
+.signage-hero img {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: white;
+}
+.signage-hero-caption {
+  padding: 18px 24px;
+  font-size: 14px;
+  color: var(--ink-soft);
+  background: var(--bg-soft);
+  border-top: 1px solid var(--rule-soft);
+}
+
+@media (min-width: 768px) {
+  .signage-hero { margin: 48px 0; border-radius: 6px; border: 1px solid var(--rule-soft); }
+}
+
+/* === COLOUR SYSTEM DISPLAY === */
+.colour-system {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 12px;
+  margin: 32px 0;
+}
+.colour-swatch {
+  text-align: center;
+}
+.colour-swatch-circle {
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: clamp(28px, 5vw, 40px);
+  font-weight: 700;
+  color: white;
+  margin-bottom: 10px;
+}
+.colour-swatch-circle.dark-text { color: var(--ink); }
+.colour-swatch-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.colour-swatch-name {
+  font-size: 12px;
+  color: var(--ink-soft);
+}
+
+/* === TWO CHANNEL DIAGRAM === */
+.channels {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  margin: 40px 0;
+}
+@media (min-width: 720px) {
+  .channels { grid-template-columns: 1fr 1fr; gap: 32px; }
+}
+.channel {
+  background: white;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  padding: 32px;
+  position: relative;
+}
+.channel-label {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--hse-green);
+  margin-bottom: 12px;
+}
+.channel h4 {
+  font-size: 22px;
+  color: var(--hse-green);
+  margin: 0 0 14px;
+}
+.channel p { font-size: 15px; line-height: 1.55; color: var(--ink-soft); margin: 0; }
+
+/* === APP EMBED === */
+.app-embed {
+  margin: 40px 0;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--bg-soft);
+}
+.app-embed iframe {
+  display: block;
+  width: 100%;
+  height: 720px;
+  border: 0;
+  background: white;
+}
+.app-embed-caption {
+  padding: 14px 20px;
+  font-size: 13px;
+  color: var(--ink-soft);
+  background: var(--bg-soft);
+  border-top: 1px solid var(--rule-soft);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.kuula-embed {
+  margin: 40px 0;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  overflow: hidden;
+}
+.kuula-embed iframe {
+  display: block;
+  width: 100%;
+  height: 640px;
+  border: 0;
+}
+
+/* === FOOTER === */
+footer {
+  background: var(--hse-green);
+  color: white;
+  padding: 56px 0 40px;
+  margin-top: 80px;
+}
+footer .wrap {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+footer p { color: rgba(255,255,255,0.85); font-size: 14px; margin: 0; }
+footer p + p { margin-top: 4px; }
+.footer-palette {
+  display: flex;
+  gap: 0;
+  height: 4px;
+  margin-bottom: 32px;
+}
+.footer-palette > div { flex: 1; }
+.footer-palette > div:nth-child(1) { background: var(--level-2); }
+.footer-palette > div:nth-child(2) { background: var(--level-3); }
+.footer-palette > div:nth-child(3) { background: var(--level-4); }
+.footer-palette > div:nth-child(4) { background: var(--level-5); }
+.footer-palette > div:nth-child(5) { background: var(--level-6); }
+.footer-palette > div:nth-child(6) { background: var(--level-7); }
+.footer-palette > div:nth-child(7) { background: var(--level-8); }
+
+/* === ECOSYSTEM === */
+.ecosystem-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  margin: 40px 0;
+}
+@media (min-width: 720px) {
+  .ecosystem-grid { grid-template-columns: repeat(3, 1fr); }
+}
+.ecosystem-card {
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  padding: 28px;
+  background: white;
+}
+.ecosystem-url {
+  font-family: 'Courier New', monospace;
+  font-size: 13px;
+  color: var(--hse-green);
+  margin-bottom: 12px;
+  font-weight: 700;
+  word-break: break-all;
+}
+.ecosystem-card h4 {
+  font-size: 18px;
+  color: var(--hse-green);
+  margin: 0 0 10px;
+}
+.ecosystem-card p {
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--ink-soft);
+  margin: 0;
+}
+
+/* === PROBLEM PHOTOS === */
+.problem-illustration {
+  margin: 32px 0 40px;
+  padding: 24px;
+  background: var(--bg-soft);
+  border: 1px solid var(--rule-soft);
+  border-radius: 6px;
+}
+.problem-illustration p {
+  font-size: 14px;
+  font-style: italic;
+  color: var(--ink-soft);
+  margin: 0;
+  text-align: center;
+}
+
+/* === COMPARISON === */
+.comparison {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  margin: 40px 0;
+}
+@media (min-width: 720px) {
+  .comparison { grid-template-columns: 1fr 1fr; }
+}
+.comparison-card {
+  padding: 28px 32px;
+  border-radius: 6px;
+  border: 1px solid var(--rule);
+  background: white;
+}
+.comparison-card.green {
+  background: var(--hse-green);
+  color: white;
+  border-color: var(--hse-green);
+}
+.comparison-card.green h4 { color: white; }
+.comparison-card.green p { color: rgba(255,255,255,0.92); }
+.comparison-card.green .figure { color: white; }
+.comparison-card h4 {
+  font-size: 14px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin: 0 0 14px;
+  color: var(--hse-green);
+}
+.comparison-card .figure {
+  font-size: clamp(32px, 5vw, 44px);
+  font-weight: 700;
+  line-height: 1.05;
+  color: var(--hse-green);
+  letter-spacing: -0.02em;
+  margin-bottom: 6px;
+}
+.comparison-card .label {
+  font-size: 13px;
+  color: var(--ink-soft);
+  margin-bottom: 16px;
+}
+.comparison-card.green .label { color: rgba(255,255,255,0.75); }
+.comparison-card p {
+  font-size: 14px;
+  line-height: 1.55;
+  margin: 0;
+}
+
+/* === NEXT STEPS === */
+.next-steps {
+  display: grid;
+  gap: 16px;
+  margin: 32px 0;
+}
+.next-step {
+  display: flex;
+  gap: 20px;
+  padding: 24px;
+  background: white;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  align-items: flex-start;
+}
+.next-step-num {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--hse-green);
+  letter-spacing: 0.12em;
+  flex-shrink: 0;
+  padding-top: 2px;
+  min-width: 32px;
+}
+.next-step-body h4 {
+  margin: 0 0 6px;
+  font-size: 17px;
+  color: var(--hse-green);
+}
+.next-step-body p {
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--ink-soft);
+  margin: 0;
+}
+
+/* === MOBILE === */
+@media (max-width: 600px) {
+  body { font-size: 16px; }
+  .wrap { padding: 0 20px; }
+  .channel { padding: 24px; }
+  .ecosystem-card, .comparison-card, .next-step { padding: 22px; }
+  .callout { padding: 22px 24px; margin: 28px 0; }
+  .app-embed iframe { height: 560px; }
+  .kuula-embed iframe { height: 420px; }
+}
+
+/* === PRINT === */
+@media print {
+  .hero { padding-top: 40px; }
+  .contents { display: none; }
+  section { padding: 32px 0; page-break-inside: avoid; }
+  .app-embed, .kuula-embed { display: none; }
+  footer { background: none; color: var(--ink); }
+  footer p { color: var(--ink-soft); }
+}
+</style>
+</head>
+<body>
+
+<!-- ============ HERO ============ -->
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-brand">
+      <svg class="hero-brand-logo" viewBox="0 0 100 60" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="HSE">
+        <path d="M15 12 Q25 6 38 12 Q48 18 38 24 Q25 30 15 24 Q5 18 15 12 Z M15 28 Q25 22 38 28 Q48 34 38 40 Q25 46 15 40 Q5 34 15 28 Z M60 12 Q70 6 83 12 Q93 18 83 24 Q70 30 60 24 Q50 18 60 12 Z" fill="#006152"/>
+      </svg>
+      <span>Health Service Executive · Sligo University Hospital</span>
+    </div>
+
+    <h1>A wayfinding system for Sligo University Hospital.</h1>
+
+    <p class="hero-sub">
+      A proposal to make the hospital easier to navigate. Built around the
+      principle that <strong>patients should be able to find their way around
+      the hospital without additional stress</strong>. Integrated physical
+      signage and a digital companion, designed in-house, <strong>ready to pilot</strong>.
+    </p>
+
+    <div class="palette-bar" aria-hidden="true">
+      <div></div><div></div><div></div><div></div><div></div><div></div><div></div>
+    </div>
+
+    <nav class="contents" aria-label="Contents">
+      <a href="#problem"><span class="num">01</span><span>The current state</span></a>
+      <a href="#principles"><span class="num">02</span><span>Design principles</span></a>
+      <a href="#approach"><span class="num">03</span><span>The approach</span></a>
+      <a href="#colour"><span class="num">04</span><span>Colour system</span></a>
+      <a href="#spine"><span class="num">05</span><span>Vertical spine</span></a>
+      <a href="#horizontal"><span class="num">06</span><span>Horizontal navigation</span></a>
+      <a href="#digital"><span class="num">07</span><span>Digital companion</span></a>
+      <a href="#production"><span class="num">08</span><span>Production approach</span></a>
+      <a href="#context"><span class="num">09</span><span>Context &amp; cost</span></a>
+    </nav>
+  </div>
+</header>
+
+<!-- ============ THE PROBLEM ============ -->
+<section id="problem" class="tint">
+  <div class="wrap">
+    <span class="eyebrow">01 — The current state</span>
+    <h2 class="section-title">Patients are navigating by asking, not by reading.</h2>
+
+    <p class="lede">
+      A walk-through audit of Level&nbsp;3 identified a fragmented signage estate
+      that no longer functions as a system.
+    </p>
+
+    <h3>Fragmented signage</h3>
+    <ul class="clean">
+      <li>Multiple signage systems coexist across the same corridors.</li>
+      <li>No consistent visual hierarchy or design language.</li>
+      <li>Patients rely on staff to navigate rather than on the signs themselves.</li>
+    </ul>
+
+    <div class="signage-hero">
+      <img src="images/Multiple_Signs.jpg" alt="A composite view of existing signage at Sligo University Hospital, showing different sign styles, colours, fonts, and arrow types coexisting in the same area">
+      <div class="signage-hero-caption">
+        A single vantage point in the existing hospital contains multiple
+        signage systems, fonts, colours, and arrow styles — accumulated over
+        years of incremental additions, with no shared design language.
+      </div>
+    </div>
+
+    <h3>Inconsistent naming</h3>
+    <ul class="clean">
+      <li>The same department appears under different names on different signs.</li>
+      <li>There is no single source of truth for how a department is labelled.</li>
+      <li>Where there is variation, patients hesitate. Hesitation becomes confusion.</li>
+    </ul>
+
+    <h3>Conflicting and redundant information</h3>
+    <ul class="clean">
+      <li>Legacy signage, temporary signs, and ad-hoc directional arrows coexist.</li>
+      <li>Paper signs and floor markings add visual clutter without adding clarity.</li>
+      <li>Some signage will become incorrect when the main entrance reopens.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ DESIGN PRINCIPLES ============ -->
+<section id="principles">
+  <div class="wrap">
+    <span class="eyebrow">02 — Design principles</span>
+    <h2 class="section-title">Three principles govern every decision.</h2>
+
+    <p class="lede">
+      These are the criteria against which any signage element — existing or
+      proposed — is evaluated.
+    </p>
+
+    <ul class="principles">
+      <li>
+        <h4>Pre-attentive communication</h4>
+        <p>
+          The system informs patients before conscious attention engages. Floor
+          identity, direction, and category are communicated through colour,
+          number, and icon — channels the brain processes faster than it reads.
+          Where reading is required, pre-attentive cues confirm it. The patient
+          should know they are in the right place before they have thought about it.
+        </p>
+      </li>
+      <li>
+        <h4>Patient-direct inclusion</h4>
+        <p>
+          A department appears on patient-facing wayfinding only if it is a
+          patient-accessible department. This keeps directories short and
+          scannable, and reduces cognitive load at the point of decision.
+        </p>
+      </li>
+      <li>
+        <h4>Managed exceptions, not accidental concessions</h4>
+        <p>
+          Wayfinding systems fail at their concessions. Every <em>"we'll do it
+          this way except here"</em> creates an expectation break, and broken
+          expectations are when patients stop trusting signs and start asking staff.
+          Some exceptions are unavoidable — statutory notices, infection-control
+          signage, clinical equipment warnings. These will exist. The discipline is
+          that exceptions are <strong>deliberate, documented, and managed</strong>
+          against the principles above, not added without thought.
+        </p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ APPROACH ============ -->
+<section id="approach" class="tint">
+  <div class="wrap">
+    <span class="eyebrow">03 — The approach</span>
+    <h2 class="section-title">The system operates on two channels.</h2>
+
+    <p class="lede">
+      Vertical navigation answers <strong>"what floor am I on?"</strong> Horizontal
+      navigation answers <strong>"where do I go?"</strong> These channels do not
+      compete.
+    </p>
+
+    <div class="channels">
+      <div class="channel">
+        <span class="channel-label">Vertical</span>
+        <h4>Colour and number</h4>
+        <p>
+          Floor colour is the ambient signal carried by lift-lobby panels, stair
+          landings, and floor identifiers. A patient on Level&nbsp;4 sees yellow.
+          A patient on Level&nbsp;6 sees pink. The colour is the floor.
+        </p>
+      </div>
+      <div class="channel">
+        <span class="channel-label">Horizontal</span>
+        <h4>Direction and decision</h4>
+        <p>
+          Direction is carried by arrows — direction-by-position rather than
+          direction-by-colour, so the floor-colour channel remains uncontested.
+          Decision points appear at the entrance and at major corridor junctions.
+        </p>
+      </div>
+    </div>
+
+    <p>The system is delivered in four layers:</p>
+
+    <ul class="clean">
+      <li>A <strong>vertical spine</strong> of lift-lobby and stair-landing modules carrying full floor directories with "you are here" identification.</li>
+      <li><strong>Decision-point signage</strong> at the entrance and at major corridor junctions, where patients make navigation choices.</li>
+      <li><strong>Directional signage</strong> along corridors confirming the chosen path.</li>
+      <li><strong>Department signage</strong> confirming arrival.</li>
+    </ul>
+
+    <p>
+      Outdated, conflicting, and redundant elements from previous signage
+      iterations are removed. Naming is standardised hospital-wide using a
+      controlled canonical list.
+    </p>
+  </div>
+</section>
+
+<!-- ============ COLOUR ============ -->
+<section id="colour">
+  <div class="wrap">
+    <span class="eyebrow">04 — Colour system</span>
+    <h2 class="section-title">Seven floors, seven colours, no ambiguity.</h2>
+
+    <p class="lede">
+      Floor colours are drawn from the HSE V5 secondary palette, selected
+      against three criteria: contrast compliance, linguistic distinctness, and
+      brand alignment.
+    </p>
+
+    <div class="colour-system" role="list">
+      <div class="colour-swatch" role="listitem">
+        <div class="colour-swatch-circle dark-text" style="background: var(--level-2)">2</div>
+        <div class="colour-swatch-label">Level 2</div>
+        <div class="colour-swatch-name">Grey</div>
+      </div>
+      <div class="colour-swatch" role="listitem">
+        <div class="colour-swatch-circle" style="background: var(--level-3)">3</div>
+        <div class="colour-swatch-label">Level 3</div>
+        <div class="colour-swatch-name">Blue</div>
+      </div>
+      <div class="colour-swatch" role="listitem">
+        <div class="colour-swatch-circle dark-text" style="background: var(--level-4)">4</div>
+        <div class="colour-swatch-label">Level 4</div>
+        <div class="colour-swatch-name">Yellow</div>
+      </div>
+      <div class="colour-swatch" role="listitem">
+        <div class="colour-swatch-circle" style="background: var(--level-5)">5</div>
+        <div class="colour-swatch-label">Level 5</div>
+        <div class="colour-swatch-name">Purple</div>
+      </div>
+      <div class="colour-swatch" role="listitem">
+        <div class="colour-swatch-circle" style="background: var(--level-6)">6</div>
+        <div class="colour-swatch-label">Level 6</div>
+        <div class="colour-swatch-name">Pink</div>
+      </div>
+      <div class="colour-swatch" role="listitem">
+        <div class="colour-swatch-circle" style="background: var(--level-7)">7</div>
+        <div class="colour-swatch-label">Level 7</div>
+        <div class="colour-swatch-name">Orange</div>
+      </div>
+      <div class="colour-swatch" role="listitem">
+        <div class="colour-swatch-circle dark-text" style="background: var(--level-8)">8</div>
+        <div class="colour-swatch-label">Level 8</div>
+        <div class="colour-swatch-name">Green</div>
+      </div>
+    </div>
+
+    <h3>Contrast compliance</h3>
+    <p>
+      Each colour meets WCAG AA contrast requirements against text and adjacent
+      surfaces. Where text appears on coloured panels, contrast is preserved by
+      reversing text colour as required: black text on yellow (Level&nbsp;4) and
+      green (Level&nbsp;8) meets contrast standards that white text would not.
+    </p>
+
+    <h3>Linguistic distinctness</h3>
+    <p>
+      Yellow, purple, pink, orange, and green are unambiguous in conversation,
+      in translation, and across cultures. A patient describing their location
+      to a relative on the phone — <em>"the yellow floor"</em> — is understood
+      without clarification. Teal, sage, and other intermediate colours fail
+      this test.
+    </p>
+
+    <h3>HSE V5 alignment</h3>
+    <p>
+      The secondary palette is pre-designed for accessibility and brand
+      compliance, removing both questions in a single decision.
+    </p>
+
+    <div class="callout">
+      <span class="callout-label">A deliberate divergence</span>
+      <p>
+        Level&nbsp;6 pink is selected for perceptual distinctness from Level&nbsp;5
+        purple. The HSE V5 secondary magenta-violet (#AA37E0) was considered and
+        rejected — people do not reliably distinguish magenta from purple, which
+        would compromise the linguistic-distinctness criterion. The pink
+        represents a deliberate divergence from the V5 palette, agreed on
+        patient-experience grounds.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ VERTICAL SPINE ============ -->
+<section id="spine" class="tint">
+  <div class="wrap">
+    <span class="eyebrow">05 — Vertical spine</span>
+    <h2 class="section-title">Lift lobbies and stair landings as primary orientation points.</h2>
+
+    <p class="lede">
+      The hospital is structured around lift lobbies and stair cores. Each
+      vertical node carries a complete navigation set: full floor directory,
+      "you are here" indicator, floor colour, and emergency / exit anchors.
+    </p>
+
+    <div class="signage-hero">
+      <img src="images/Main_Entrance_Lobby_Sign.jpg" alt="Main entrance decision-point sign showing left/right department split with bilingual labels and floor identifier">
+      <div class="signage-hero-caption">
+        Main entrance decision-point sign. The first thing a patient sees on
+        arrival: left or right, with every Level&nbsp;3 destination visible
+        and the floor identifier centred between them.
+      </div>
+    </div>
+
+    <h3>Main lift lobby directory</h3>
+    <p>
+      Full-floor orientation panel placed at the primary lift lobby on each
+      floor. Departments on the current floor are listed with their icons in
+      the centre; the floor identifier shows the floor colour and number; the
+      right-hand column shows the complete vertical hierarchy with arrows
+      indicating up or down to other floors.
+    </p>
+
+    <div class="signage-grid two">
+      <div class="signage-card">
+        <img src="images/Level_3_Main_Lift_Lobby_Directory.jpg" alt="Level 3 main lift lobby directory in blue">
+        <div class="signage-card-body">
+          <div class="signage-card-title">Level 3 — Main lift lobby</div>
+          <div class="signage-card-note">Blue floor identifier. Twelve departments accessible on this level; eight floors of vertical hierarchy on the right.</div>
+        </div>
+      </div>
+      <div class="signage-card">
+        <img src="images/Level_4_Main_Lift_Lobby_Directory.jpg" alt="Level 4 main lift lobby directory in yellow">
+        <div class="signage-card-body">
+          <div class="signage-card-title">Level 4 — Main lift lobby</div>
+          <div class="signage-card-note">Yellow floor identifier. Maternity services grouped at the top; wards and services follow.</div>
+        </div>
+      </div>
+    </div>
+
+    <h3>Convenience lift panels</h3>
+    <p>
+      Smaller secondary lift cores serving Levels 3–6. The panel makes the
+      restricted reach explicit at the top, prevents patients from boarding
+      these lifts to reach Levels 7 or 8, and signposts the main lift lobby
+      for full vertical access.
+    </p>
+
+    <p>
+      The convenience lift directory comes in two coordinated treatments. The
+      <strong>outside-lift</strong> panel uses the floor colour in the header,
+      reinforcing the patient's current location at the moment they make the
+      decision to board. The <strong>inside-lift</strong> panel uses HSE green
+      in the header, because between floors no single colour can correctly
+      represent the patient's location — the colour channel steps back when
+      accuracy is not possible. The body of both panels remains identical, so
+      the colour-coded floor circles continue to do the navigation work.
+    </p>
+
+    <div class="signage-grid two">
+      <div class="signage-card">
+        <img src="images/Convenience_Lifts__Level_3_.jpg" alt="Outside convenience lift on Level 3, with blue floor-colour header and arrow to main lift lobby">
+        <div class="signage-card-body">
+          <div class="signage-card-title">Outside the lift — on a specific floor</div>
+          <div class="signage-card-note">Header takes the floor colour. A patient standing on Level&nbsp;3 sees blue; on Level&nbsp;4, yellow. The colour reinforces "you are here" before the patient reads anything. A signpost to the main lift lobby for Levels 7–8 sits at the bottom.</div>
+        </div>
+      </div>
+      <div class="signage-card">
+        <img src="images/Convenience_Lifts.jpg" alt="Inside convenience lift directory with HSE green header">
+        <div class="signage-card-body">
+          <div class="signage-card-title">Inside the lift — between floors</div>
+          <div class="signage-card-note">Header reverts to HSE green. No floor colour is correct when the patient is in transit, so the colour channel steps back. Floor circles in the body still carry the navigation.</div>
+        </div>
+      </div>
+    </div>
+
+    <h3>Main lift directory</h3>
+    <p>
+      The main lift cores serve all eight levels and follow the same
+      outside/inside convention: floor colour outside the lift, HSE green
+      inside. The patient confirms their destination during the ride and steps
+      out knowing what to expect on arrival.
+    </p>
+
+    <div class="signage-grid two">
+      <div class="signage-card">
+        <img src="images/Level_3_Lift_Directory.jpg" alt="Outside main lift directory on Level 3 with blue floor-colour header">
+        <div class="signage-card-body">
+          <div class="signage-card-title">Main lift — outside, on a specific floor</div>
+          <div class="signage-card-note">Full eight-level directory with floor-colour header. Same outside-lift convention as the convenience lifts; same canonical list of departments.</div>
+        </div>
+      </div>
+      <div class="signage-card">
+        <img src="images/Inside_Lift_Directory.jpg" alt="Inside main lift directory showing all eight floors with HSE green header">
+        <div class="signage-card-body">
+          <div class="signage-card-title">Main lift — inside</div>
+          <div class="signage-card-note">All eight floors. HSE green header consistent with the inside-lift convention. The outside / inside pairing is a small worked example of the "managed exceptions" principle.</div>
+        </div>
+      </div>
+    </div>
+
+    <h3>Stair landings and half-landings</h3>
+    <p>
+      Stair-landing signs confirm arrival on a floor with the same directory
+      format as the lift panels. Half-landing signs sit between floors and
+      confirm direction of travel — the floor you have just left, and the
+      floor you are heading to.
+    </p>
+
+    <div class="signage-grid two">
+      <div class="signage-card">
+        <img src="images/Stairs_Directory.jpg" alt="Stair landing directory">
+        <div class="signage-card-body">
+          <div class="signage-card-title">Stair landing — on a floor</div>
+          <div class="signage-card-note">Same eight-level vertical hierarchy as the lift panels. The stair icon at top distinguishes from lift-lobby panels.</div>
+        </div>
+      </div>
+      <div class="signage-card">
+        <img src="images/Half_Landing_Sign.jpg" alt="Half-landing sign showing direction of travel between Level 4 above and Level 3 below">
+        <div class="signage-card-body">
+          <div class="signage-card-title">Half-landing — between floors</div>
+          <div class="signage-card-note">"You are between" Level&nbsp;4 above and Level&nbsp;3 below. Arrows confirm direction of travel; floor colours and key departments give context at a glance.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HORIZONTAL ============ -->
+<section id="horizontal">
+  <div class="wrap">
+    <span class="eyebrow">06 — Horizontal navigation</span>
+    <h2 class="section-title">Once on the correct floor, the corridor takes over.</h2>
+
+    <p class="lede">
+      Decision-point signs guide major choices. Directional signs confirm the
+      chosen path. Department signs confirm arrival. Every directional sign
+      follows the same format.
+    </p>
+
+    <div class="signage-hero">
+      <img src="images/Standard_Sign_Example.jpg" alt="Standard directional sign showing floor colour block, icon, bilingual department name, and arrow">
+      <div class="signage-hero-caption">
+        The standard directional primitive. Floor colour, standardised icon,
+        bilingual name (Irish first per statutory obligation), directional
+        arrow. Every horizontal sign is a variation on this.
+      </div>
+    </div>
+
+    <h4>Format consistency</h4>
+    <ul class="clean">
+      <li>Floor colour identifier — confirms the patient is still on the expected floor.</li>
+      <li>Standardised icon — USHC for clinical, ISO&nbsp;7001 for facilities.</li>
+      <li>Department name in plain language, Irish first, English second.</li>
+      <li>Directional arrow — single direction per panel.</li>
+    </ul>
+
+    <h4>Naming standardisation</h4>
+    <p>
+      All departments follow a controlled naming convention with the
+      patient-friendly term first and the clinical term in brackets where one
+      adds clarity. The canonical list becomes a hospital-wide naming system
+      that physical signage and the digital companion both draw from.
+    </p>
+
+    <ul class="clean">
+      <li><strong>Blood Tests</strong> (Phlebotomy)</li>
+      <li><strong>X-Ray</strong> (Radiology)</li>
+      <li><strong>Eye Ward</strong> (Ophthalmics)</li>
+    </ul>
+
+    <h4>Icon system</h4>
+    <p>
+      Every department and facility in the system is paired with a standardised
+      icon. Icons carry the pre-attentive category recognition that the
+      principles section identifies as core to the system. A patient who cannot
+      read English, or cannot read at all, recognises the icon before the word.
+    </p>
+    <p>
+      Two icon sets are used. <strong>Clinical departments</strong> use the
+      Universal Symbols for Healthcare (USHC) set — 50 healthcare-specific
+      symbols, public domain, widely deployed internationally.
+      <strong>General facilities</strong> use ISO&nbsp;7001:2023 public information
+      symbols — the international standard covering 177 pictograms for
+      non-clinical wayfinding elements.
+    </p>
+  </div>
+</section>
+
+<!-- ============ DIGITAL COMPANION ============ -->
+<section id="digital" class="tint">
+  <div class="wrap">
+    <span class="eyebrow">07 — Digital companion</span>
+    <h2 class="section-title">A digital system that shares the same names, icons, and colours.</h2>
+
+    <p class="lede">
+      A patient who sees a symbol on a corridor sign recognises it on their
+      phone. The same plain-language naming convention applies in both.
+      Physical and digital reinforce each other.
+    </p>
+
+    <h3>The visitingsuh ecosystem</h3>
+    <p>
+      The digital companion sits within a wider family of patient-facing
+      tools, all built on the same foundations — static HTML, public hosting,
+      zero infrastructure cost, no patient data involved. The visitingsuh
+      website will be refreshed to coincide with the main entrance reopening,
+      becoming the digital front door to the hospital.
+    </p>
+
+    <div class="ecosystem-grid">
+      <div class="ecosystem-card">
+        <div class="ecosystem-url">visitingsuh.com</div>
+        <h4>Main public-facing hub</h4>
+        <p>The umbrella site that hosts the wayfinding companion, the virtual tours, and the children's section. Updated when the main entrance reopens.</p>
+      </div>
+      <div class="ecosystem-card">
+        <div class="ecosystem-url">find.visitingsuh.com</div>
+        <h4>Wayfinding app</h4>
+        <p>Step-by-step directions from the main entrance to every patient-direct department. Bilingual. Accessed via QR code or directly. Demo below.</p>
+      </div>
+      <div class="ecosystem-card">
+        <div class="ecosystem-url">kids.visitingsuh.com</div>
+        <h4>Children's section</h4>
+        <p>A dedicated section for younger visitors and their families. Different language register, age-appropriate visuals, same canonical names underneath.</p>
+      </div>
+    </div>
+
+    <h3>The wayfinding application — live demo</h3>
+    <p>
+      English by default with an Irish-language toggle, mirroring the
+      established HSE app pattern. Physical signage remains Irish-first per
+      statutory obligation. The app is platform-independent and can migrate
+      to an HSE-managed hosting environment without redevelopment if and when
+      that becomes appropriate.
+    </p>
+
+    <div class="app-embed">
+      <iframe
+        src="https://visitingsuh-cmd.github.io/suh-directions-app/"
+        title="SUH Wayfinding App"
+        loading="lazy"></iframe>
+      <div class="app-embed-caption">
+        <span>Live application — interact with the embed above</span>
+        <span><a href="https://visitingsuh-cmd.github.io/suh-directions-app/" target="_blank" rel="noopener">Open in new tab ↗</a></span>
+      </div>
+    </div>
+
+    <h3>Virtual tours of high-traffic routes</h3>
+    <p>
+      360° imagery of high-traffic routes — main entrance to OPD, lifts to
+      Maternity, the route to Radiology — allows patients to pre-orient before
+      they arrive. The tours will be captured at quiet times to avoid
+      photographing patients, and embedded into the visitingsuh ecosystem as
+      they're produced. Initial focus on the most-asked-about routes; the
+      library expands over time.
+    </p>
+
+    <p>
+      The embed below is an <strong>example tour of Flat&nbsp;4</strong> — a
+      standalone working demonstration of the format. The full library will be
+      built out as routes are captured.
+    </p>
+
+    <div class="kuula-embed">
+      <iframe
+        width="100%"
+        height="640"
+        frameborder="0"
+        allow="xr-spatial-tracking; gyroscope; accelerometer"
+        allowfullscreen
+        scrolling="no"
+        src="https://kuula.co/share/collection/7My48?logo=1&info=0&logosize=58&fs=1&vr=0&zoom=1&sd=1&initload=0&thumbs=1"
+        title="SUH Virtual Tour — Flat 4 example"
+        loading="lazy"></iframe>
+    </div>
+
+    <h3>A dedicated section for children</h3>
+    <p>
+      Children navigating hospitals is its own design problem: lower
+      sightlines, different language register, anxiety from a different
+      baseline, often with a parent who is also stressed. The kids section
+      addresses this directly. A working demo is in place at
+      <a href="https://sites.google.com/view/kidsvisitingsuh/home" target="_blank" rel="noopener">kidsvisitingsuh</a>.
+    </p>
+
+    <h3>QR codes at decision points</h3>
+    <p>
+      QR codes will be available at key decision points to give patients
+      instant access to the app from the corridor. Initial deployment will
+      focus on high-traffic areas — the main entrance, the lift lobbies, the
+      busiest corridor junctions — and expand from there.
+    </p>
+  </div>
+</section>
+
+<!-- ============ PRODUCTION ============ -->
+<section id="production">
+  <div class="wrap">
+    <span class="eyebrow">08 — Production approach</span>
+    <h2 class="section-title">Print to A-stock now. Commit to permanence later.</h2>
+
+    <p class="lede">
+      The proposal deliberately specifies <strong>A-stock printing</strong> rather
+      than custom-fabricated signage for the initial rollout. This is a
+      considered choice, not a budget compromise.
+    </p>
+
+    <h3>Why A-stock for the initial deployment</h3>
+    <p>
+      Most signage in the hospital will remain in a transitional state until
+      the new Medical Block is fully operational and bed allocations across the
+      site are settled. Committing to permanent custom signage before the
+      building's final configuration is known would be expensive, premature,
+      and likely wrong in detail.
+    </p>
+    <p>
+      A-stock printing keeps the cost of revisions low, allows the system to be
+      tested under real conditions, and means that when departments are
+      relocated, renamed, or reconfigured during the building works, the
+      response is to print a replacement panel — not to commission new
+      fabrication. The Level&nbsp;3 pilot is treated as a learning instrument,
+      and the production approach matches that.
+    </p>
+
+    <div class="callout">
+      <span class="callout-label">When permanence is appropriate</span>
+      <p>
+        Once the Medical Block is operational and the wayfinding system has
+        been tested at scale, permanent signage installation will follow the
+        <strong>HSE National Signage Policy</strong>. The A-stock phase is a
+        transitional layer; the long-term solution conforms to national standards.
+      </p>
+    </div>
+
+    <h3>What carries forward</h3>
+    <p>
+      The colour system, naming convention, icon system, layout logic, and
+      digital companion are all permanent decisions. The A-stock phase tests
+      them; it does not invent them. When permanent signage is commissioned,
+      it inherits the same canonical name list, the same icons, the same
+      colour assignments, and the same panel architecture — manufactured to
+      HSE Signage Policy specification rather than printed on stock substrate.
+    </p>
+  </div>
+</section>
+
+<!-- ============ CONTEXT & COST ============ -->
+<section id="context" class="tint">
+  <div class="wrap">
+    <span class="eyebrow">09 — Context &amp; cost</span>
+    <h2 class="section-title">Phase 2 was quoted externally. Phase 2 has been delivered in-house.</h2>
+
+    <p class="lede">
+      The temporary main entrance wayfinding work was completed by Each&amp;Other
+      under Spark Innovation funding. A continuation proposal for the
+      hospital-wide system was quoted at the start of 2026. Funding was not
+      sourced to progress that route, and the work has instead been carried
+      forward in-house at zero direct cost.
+    </p>
+
+    <div class="comparison">
+      <div class="comparison-card">
+        <h4>External quotation (Jan 2026)</h4>
+        <div class="figure">€51,245</div>
+        <div class="label">ex VAT — Each&amp;Other, Option 1: Research Supported Design</div>
+        <p>
+          Five stages: alignment workshops, ethnographic research, proposed
+          solution and graphic design, signage graphic production, and
+          post-launch iteration. Fabrication and install out of scope.
+        </p>
+      </div>
+      <div class="comparison-card green">
+        <h4>In-house delivery</h4>
+        <div class="figure">€0</div>
+        <div class="label">Direct cost to the hospital</div>
+        <p>
+          This proposal. The system architecture, principles, colour selection,
+          icon system, sign templates, digital companion, and 360° pilot —
+          all developed and ready to pilot.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="footer-palette" aria-hidden="true">
+    <div></div><div></div><div></div><div></div><div></div><div></div><div></div>
+  </div>
+  <div class="wrap">
+    <div>
+      <p><strong style="color: white;">Sligo University Hospital — Wayfinding Proposal</strong></p>
+      <p>Clinical Projects Office · HSE West and North West</p>
+    </div>
+    <div>
+      <p>For discussion. Not for external circulation.</p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
